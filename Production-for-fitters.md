@@ -1,7 +1,7 @@
 ## Running a nue production (hat tip to Dom)..
 
 ### Four main Stages
-- [[Generation|https://github.com/Thomas-Ham/sbncode/wiki/Production-for-fitters#gen-stage]
+- [[Generation|####Gen Stage]]
 - G4
 - Event Reweight
 - Selection 
