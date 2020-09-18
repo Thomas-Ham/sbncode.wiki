@@ -38,5 +38,6 @@ Start with `project.py --xml your_chosen_xml_file.xml --stage the_stage_you_want
 - Can check their status with `project.py --xml your_chosen_xml_file.xml --stage the_stage_you_want_to_run --status`
 - And once they're done if your jobs failed you can again run `project.py --xml your_chosen_xml_file.xml --stage the_stage_you_want_to_run --check` (DON'T do this if you've run a large number of jobs! This untars the tarball containing .out and .err files amongst other things and unfortunately these files are large and will take up all of the space.) Hopefully there's some useful info in the .out or .err files..  
 
-- Now we've had some successful jobs, we should be able to see the job summary detailing how much memory etc. was used. 
-- Use this info to try and optimise the resources you request (give yourself some wiggle room otherwise things will end up being held) 
+- Now we've had some successful jobs, we should be able to see the job summary detailing how much memory etc. was used. Use this info to try and optimise the resources you request (give yourself some wiggle room otherwise things will end up being held) 
+
+- When we run a large number of jobs, use a bash script(and not `project.py --check`) to find the ones that failed and/or missing files (see for example https://github.com/Thomas-Ham/sbncode/blob/feature/TomHamNue/bash_scripts/find_file.sh)
