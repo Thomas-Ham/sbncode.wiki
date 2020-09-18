@@ -2,9 +2,9 @@
 
 ### Four main Stages
 - [Generation](#Gen-Stage)
-- G4
-- Event Reweight
-- Selection 
+- [G4](#G4-Stage)
+- [Event Reweight](#Event-Reweight)
+- [Selection](#Selection) 
 
 #### Gen Stage
 - Run the appropriate fcl files. 
@@ -13,4 +13,4 @@
 - Once files are ready, check they run locally with the sbncode branch you wish to use
   i.e run `lar -c the_fcl_you_want_to_run.fcl`
 
-Once files are confirmed to be working, we can now think about running many events on the grid.. (
+Once files are confirmed to be working, we can now think about running many events on the grid.. (see [here](#Running-on-the-grid))
