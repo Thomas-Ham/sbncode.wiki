@@ -19,4 +19,24 @@ Once files are confirmed to be working, we can now think about running many even
 - We will be using `project.py` to submit jobs to the grid. 
 - We also need the contents of sbnutil which are here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/sbnutil
 - Update `setup_sbncode_grid.sh` to match your version of sbncode
-- Add the `python` directory to your PYTHONPATH (which is the list of paths where the code will look for python scripts). `echo $PYTHONPATH` shows your current PYTHONPATH. Do `PYTHONPATH=/your/path/to/sbnutil/python:$PYTHONPATH`which will add the directory to your current path. Your PYTHONPATH should be something like `your/path/to/sbnutil/python` plus a load of cvmfs stuff (if you've setup sbncode).
+- Add the `python` directory to your PYTHONPATH (which is the list of paths where the code will look for python scripts). `echo $PYTHONPATH` shows your current PYTHONPATH. Do `PYTHONPATH=/your/path/to/sbnutil/python:$PYTHONPATH`which will add the directory to your current path. Is probably a good idea to add this command to your setup script so it's done every time you setup sbncode. Your PYTHONPATH should be something like `your/path/to/sbnutil/python` plus a load of cvmfs stuff (if you've setup sbncode).
+- `initsource.sh` is used to setup things such as sbnanalysis (not needed) or change the version of `ifdhc` as is the case in my file. This file may not be needed at all.
+
+- To actually use project.py, we need an xml script which specifies the fcl you want to run, the number of jobs, resources etc. (see here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/data/xml)
+- The bulk of the xml config consists of different stages, each of which can be run independently. 
+- The sbncode tar file may be made by running `make_tar_sbnd.sh choose_a_name.tar`. The tar file then needs to be put on dCache (/pnfs) in particular the /resilient area (see here for more info https://cdcvs.fnal.gov/redmine/projects/fife/wiki/Understanding_storage_volumes)
+- `<outdir>` is where your output files go (needs to be on /pnfs)
+- `<workdir>` is where your log files go (needs to be on /pnfs)
+- `<initsource>` of course runs the `initsource.sh` script and isn't required by default.
+
+More info on running project.py can be found here https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide
+
+- Before submitting a big load of jobs, check everything is working. 
+Start with `project.py --xml your_chosen_xml_file.xml --stage the_stage_you_want_to_run --check`
+- Assuming this is the first time you're running project.py for a given setup it should say something like `/the/path/you/specified/ is empty` (good to make sure this is what you expected)
+- Now actually submit jobs with `project.py --xml your_chosen_xml_file.xml --stage the_stage_you_want_to_run --submit`
+- Can check their status with `project.py --xml your_chosen_xml_file.xml --stage the_stage_you_want_to_run --status`
+- And once they're done if your jobs failed you can again run `project.py --xml your_chosen_xml_file.xml --stage the_stage_you_want_to_run --check` (DON'T do this if you've run a large number of jobs! This untars the tarball containing .out and .err files amongst other things and unfortunately these files are large and will take up all of the space.) Hopefully there's some useful info in the .out or .err files..  
+
+- Now we've had some successful jobs, we should be able to see the job summary detailing how much memory etc. was used. 
+- Use this info to try and optimise the resources you request (give yourself some wiggle room otherwise things will end up being held) 
