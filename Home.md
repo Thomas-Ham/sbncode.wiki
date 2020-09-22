@@ -15,6 +15,14 @@
 
 Once files are confirmed to be working, we can now think about running many events on the grid.. (see [here](#Running-on-the-grid))
 
+- As a rule of thumb, only run a 100 events per job, any more and for the later stages the files will become too large. Running gen jobs goes quickly so only doing a 100 events per job is very inefficient (Vito may get angry with you at this point, but needs must). 
+- Can maybe run gen and g4 stage at the same time to improve efficiency - need to come back to this.
+
+#### G4
+- G4 files can be found here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/fcl/g4 (again these were taken from Gray)
+- Pretty much the same as the Gen stage. Need to specify an input list of Gen files to run over.
+- Don't forget to optimise the requested resources again.
+
 #### Running on the grid
 - We will be using `project.py` to submit jobs to the grid. 
 - We also need the contents of sbnutil which are here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/sbnutil
@@ -28,6 +36,7 @@ Once files are confirmed to be working, we can now think about running many even
 - `<outdir>` is where your output files go (needs to be on /pnfs)
 - `<workdir>` is where your log files go (needs to be on /pnfs)
 - `<initsource>` of course runs the `initsource.sh` script and isn't required by default.
+- `<blacklist>` if you find a particular site is often performing poorly and/or many jobs are failing there, you can blacklist it here.
 
 More info on running project.py can be found here https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide
 
@@ -36,8 +45,9 @@ Start with `project.py --xml your_chosen_xml_file.xml --stage the_stage_you_want
 - Assuming this is the first time you're running project.py for a given setup it should say something like `/the/path/you/specified/ is empty` (good to make sure this is what you expected)
 - Now actually submit jobs with `project.py --xml your_chosen_xml_file.xml --stage the_stage_you_want_to_run --submit`
 - Can check their status with `project.py --xml your_chosen_xml_file.xml --stage the_stage_you_want_to_run --status`
-- And once they're done if your jobs failed you can again run `project.py --xml your_chosen_xml_file.xml --stage the_stage_you_want_to_run --check` (DON'T do this if you've run a large number of jobs! This untars the tarball containing .out and .err files amongst other things and unfortunately these files are large and will take up all of the space.) Hopefully there's some useful info in the .out or .err files..  
+- And once they're done if your jobs failed you can again run `project.py --xml your_chosen_xml_file.xml --stage the_stage_you_want_to_run --check` (DON'T do this if you've run a large number of jobs! This untars the tarball containing .out and .err files amongst other things and unfortunately these files are large and will take up all of the space. I.e. lets not open 10k tar files, 99% of which we don't care about.) Hopefully there's some useful info in the .out or .err files..  
 
 - Now we've had some successful jobs, we should be able to see the job summary detailing how much memory etc. was used. Use this info to try and optimise the resources you request (give yourself some wiggle room otherwise things will end up being held) 
 
-- When we run a large number of jobs, use a bash script(and not `project.py --check`) to find the ones that failed and/or missing files (see for example https://github.com/Thomas-Ham/sbncode/blob/feature/TomHamNue/bash_scripts/find_file.sh)
+- When we run a large number of jobs, use a bash script (and not `project.py --check`) to find the ones that failed and/or missing files (see for example https://github.com/Thomas-Ham/sbncode/blob/feature/TomHamNue/bash_scripts/find_file.sh)
+- To make up for the jobs that will inevitably fail or get held, just run some more events if it's for the gen stage and for the later stages just run over the events you found that failed.
