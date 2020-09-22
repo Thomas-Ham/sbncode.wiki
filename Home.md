@@ -23,7 +23,7 @@ Once files are confirmed to be working, we can now think about running many even
 - Pretty much the same as the Gen stage. Need to specify an input list of Gen files to run over.
 - Don't forget to optimise the requested resources again.
 
-#### Running on the grid
+### Running on the grid
 - We will be using `project.py` to submit jobs to the grid. 
 - We also need the contents of sbnutil which are here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/sbnutil
 - Update `setup_sbncode_grid.sh` to match your version of sbncode
