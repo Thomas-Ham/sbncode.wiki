@@ -23,6 +23,28 @@ Once files are confirmed to be working, we can now think about running many even
 - Pretty much the same as the Gen stage. Need to specify an input list of Gen files to run over.
 - Don't forget to optimise the requested resources again.
 
+#### Event Reweight
+- (Ask Gray for specific details)
+
+> Gray Putnam  12:01 AM
+> So
+> 12:01
+> It’s a story
+> 12:01
+> But
+
+> Gray Putnam  12:06 AM
+> Eventweight uses a lot of memory. And the memory usage is proportional to the number of universes
+> 12:07
+> When I first ran this stuff, I wanted 1000 universes. That’s too many for the memory usage
+> 12:07
+> So I split it into two stages of 500 (A/B)
+> 12:07
+> Now though A runs 100 and B runs 400 (for the latest production)
+> 12:07
+> So it’s w/e. I’d just run as many universes as you want to> 
+
+
 ### Running on the grid
 - We will be using `project.py` to submit jobs to the grid. 
 - We also need the contents of sbnutil which are here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/sbnutil
