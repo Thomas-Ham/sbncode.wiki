@@ -24,7 +24,9 @@ Use the same Larsoft version and files where appropriate.
 Once files are confirmed to be working, we can now think about running many events on the grid.. (see [here](#Running-on-the-grid))
 
 - As a rule of thumb, only run a 100 events per job, any more and for the later stages the files will become too large. Running gen jobs goes quickly so only doing a 100 events per job is very inefficient (Vito may get angry with you at this point, but needs must..). 
-- Can maybe run gen and g4 stage at the same time to improve efficiency - need to come back to this.
+- Can maybe run gen and g4 stage at the same time to improve efficiency - Think you might only end up with the g4 file however. 
+- Specify two input fcls (the gen and g4 you want to run). Project.py will then automatically us the output of the first fcl as the input for the 2nd fcl and so on.
+
 
 #### G4
 - G4 files can be found here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/fcl/g4 (again these were taken from Gray)
@@ -62,6 +64,7 @@ Once files are confirmed to be working, we can now think about running many even
 
 - To actually use project.py, we need an xml script which specifies the fcl you want to run, the number of jobs, resources etc. (see here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/data/xml)
 - The bulk of the xml config consists of different stages, each of which can be run independently. 
+- Project.py only seems to be happy if there's one gen stage and the stages are in order (i.e. gen->g4->...). So if you're running a gen_g4 combo stage put it at the  top and/or comment out just the gen stage. (Seems like a somewhat unideal design or maybe i'm just too stupid to know how to work it properly)
 - The sbncode tar file may be made by running `make_tar_sbnd.sh choose_a_name.tar`. The tar file then needs to be put on dCache (/pnfs) in particular the /resilient area (see here for more info https://cdcvs.fnal.gov/redmine/projects/fife/wiki/Understanding_storage_volumes)
 - `<outdir>` is where your output files go (needs to be on /pnfs)
 - `<workdir>` is where your log files go (needs to be on /pnfs)
