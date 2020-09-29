@@ -25,7 +25,7 @@ Once files are confirmed to be working, we can now think about running many even
 
 - As a rule of thumb, only run a 100 events per job, any more and for the later stages the files will become too large. Running gen jobs goes quickly so only doing a 100 events per job is very inefficient (Vito may get angry with you at this point, but needs must..). 
 - Can maybe run gen and g4 stage at the same time to improve efficiency - Think you might only end up with the g4 file however. 
-- Specify two input fcls (the gen and g4 you want to run). Project.py will then automatically us the output of the first fcl as the input for the 2nd fcl and so on.
+- Specify two input fcls (the gen and g4 you want to run). Project.py will then automatically use the output of the first fcl as the input for the 2nd fcl and so on.
 
 
 #### G4
