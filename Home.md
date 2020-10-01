@@ -66,8 +66,8 @@ If you encounter an error message something along the lines of
     __boot()
     import os
 ```
-this is because there's a bug in the `EventWeight_module.cc` in Larsim. Need to add the following line in the constructor `evgb::SetEventGeneratorListAndTune();` and add `#include "nugen/EventGeneratorBase/GENIE/GENIE2ART.h" (See here https://github.com/Thomas-Ham/larsim/blob/feature/TomHamNue/larsim/EventWeight/App/EventWeight_module.cc)
-This bug is in Larsim version corresponding to Larsoft version v08_57_00 and the develop branch at the time of writing - hopefully will be fixed in a future release. 
+this is because there's a bug in the `EventWeight_module.cc` in Larsim. Need to add the following line in the constructor `evgb::SetEventGeneratorListAndTune();` and add `#include "nugen/EventGeneratorBase/GENIE/GENIE2ART.h"` (See here https://github.com/Thomas-Ham/larsim/blob/feature/TomHamNue/larsim/EventWeight/App/EventWeight_module.cc)
+This bug is in the Larsim version corresponding to Larsoft version v08_57_00 and the develop branch at the time of writing - hopefully will be fixed in a future release. 
 
 
 ### Running on the grid
