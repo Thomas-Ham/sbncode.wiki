@@ -34,7 +34,10 @@ Once files are confirmed to be working, we can now think about running many even
 - Don't forget to optimise the requested resources again.
 
 #### Event Reweight
-- (Ask Gray for specific details)
+- Files to run are here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/fcl/eventweight
+- Need to run both 'A' and 'B' versions. 
+
+- Gray's explanation on why there are parts 'A' and 'B' - ask him for specific details
 
 > Gray Putnam  12:01 AM
 > So
@@ -53,6 +56,18 @@ Once files are confirmed to be working, we can now think about running many even
 > Now though A runs 100 and B runs 400 (for the latest production)
 > 12:07
 > So it’s w/e. I’d just run as many universes as you want to> 
+
+If you encounter an error message something along the lines of 
+```
+1601299443 INFO GENIEReweight : [n] </scratch/workspace/build-nulite/BUILDTYPE/prof/QUAL/s97-e19/label1/swarm/label2/SLF7/build/nugen/v1_10_09-buildFW/src/nugen/NuReweight/GENIEReweight.cxx::ConfigureQEMA (768)> : Adding CCQE axial FF weight calculator 
+1601299443 ERROR AlgConfigPool : [s] <LoadRegistries (292)> : The XML doc doesn't exist! (filename : ModelConfiguration.xml)
+1601299443 ERROR AlgConfigPool : [n] <AlgConfigPool.cxx::AlgConfigPool (70)> : Could not load XML config file
+ *** Break *** segmentation violation
+    __boot()
+    import os
+```
+this is because there's a bug in the `EventWeight_module.cc` in Larsim. Need to add the following line in the constructor `evgb::SetEventGeneratorListAndTune();` and add `#include "nugen/EventGeneratorBase/GENIE/GENIE2ART.h" (See here https://github.com/Thomas-Ham/larsim/blob/feature/TomHamNue/larsim/EventWeight/App/EventWeight_module.cc)
+This bug is in Larsim version corresponding to Larsoft version v08_57_00 and the develop branch at the time of writing - hopefully will be fixed in a future release. 
 
 
 ### Running on the grid
