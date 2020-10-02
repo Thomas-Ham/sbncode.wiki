@@ -69,6 +69,9 @@ If you encounter an error message something along the lines of
 this is because there's a bug in the `EventWeight_module.cc` in Larsim. Need to add the following line in the constructor `evgb::SetEventGeneratorListAndTune();` and add `#include "nugen/EventGeneratorBase/GENIE/GENIE2ART.h"` (See here https://github.com/Thomas-Ham/larsim/blob/feature/TomHamNue/larsim/EventWeight/App/EventWeight_module.cc)
 This bug is in the Larsim version corresponding to Larsoft version v08_57_00 and the develop branch at the time of writing - hopefully will be fixed in a future release. 
 
+- Found that some files fail for 'physics reasons' (i.e. it's not the grid's fault for a change). Decided it's not worth trying to recover these files (might not even be possible?) or to generate more events to make up the failed ones. We just cut our losses and move on..
+
+- I chose to try to run all the files that failed one more time. Differentiating between files which failed because the grid borked or because the event is somehow dodgy is a bit of faff, so just run over all that failed again and maybe some files will work at the second time of asking, if not we just abandon them. (Obviously if a large fraction of events are failing, we may have a more serious issue..)
 
 ### Running on the grid
 - We will be using `project.py` to submit jobs to the grid. 
