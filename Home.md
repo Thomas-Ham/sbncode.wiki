@@ -102,4 +102,4 @@ Start with `project.py --xml your_chosen_xml_file.xml --stage the_stage_you_want
 
 - When we run a large number of jobs, use a bash script (and not `project.py --check`) to find the ones that failed and/or missing files (see for example https://github.com/Thomas-Ham/sbncode/blob/feature/TomHamNue/bash_scripts/find_file.sh). Jobs seem to fail in different ways - sometimes a directory is created but contains no file and other times neither the directory or file are made. Make sure you have the number of files/directories that are expected. 
 
-- To make up for the jobs that will inevitably fail or get held, just run some more events if it's for the gen stage and for the later stages just run over the events you found that failed.
+- To make up for the jobs that will inevitably fail or get held, just run some more events if it's for the gen stage and for the later stages just run over the events you found that failed. Need to take care that we're running over the correct files when doing a makeup - math the job that failed to the file in list of input files.
