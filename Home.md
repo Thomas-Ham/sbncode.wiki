@@ -1,4 +1,4 @@
-## Running a nue production (hat tip to Dom)..
+## Running a nue production (hat tip to Dom..)
 
 ~~ Using Larsoft v08_57_00 - September 2020 ~~
 
