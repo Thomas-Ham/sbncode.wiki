@@ -73,6 +73,20 @@ This bug is in the Larsim version corresponding to Larsoft version v08_57_00 and
 
 - I chose to try to run all the files that failed one more time. Differentiating between files which failed because the grid borked or because the event is somehow dodgy is a bit of faff, so just run over all that failed again and maybe some files will work at the second time of asking, if not we just abandon them. (Obviously if a large fraction of events are failing, we may have a more serious issue..)
 
+#### Nue Selection
+- fcl files are here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/sbnanalysis/ana/SBNOsc/config
+- To run the selection we need to setup sbnanalysis (some instructions in sbncode/sbnanalysis). 
+- tldr:
+```
+cd sbnanalysis
+mkdir build
+cd build
+mrbslp (only needed if we have things other than sbncode in the srcs directory)
+cmake ..
+make install
+source bin/setup_sbnanalysis.sh
+```
+
 ### Running on the grid
 - We will be using `project.py` to submit jobs to the grid. 
 - We also need the contents of sbnutil which are here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/sbnutil
