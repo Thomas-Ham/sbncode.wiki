@@ -74,7 +74,6 @@ This bug is in the Larsim version corresponding to Larsoft version v08_57_00 and
 - I chose to try to run all the files that failed one more time. Differentiating between files which failed because the grid borked or because the event is somehow dodgy is a bit of faff, so just run over all that failed again and maybe some files will work at the second time of asking, if not we just abandon them. (Obviously if a large fraction of events are failing, we may have a more serious issue..)
 
 #### Nue Selection
-- fcl files are here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/sbnanalysis/ana/SBNOsc/config
 - To run the selection we need to setup sbnanalysis (some instructions in sbncode/sbnanalysis). 
 - tldr:
 ```
@@ -86,6 +85,16 @@ cmake ..
 make install
 source bin/setup_sbnanalysis.sh
 ```
+- Should now have the command `sbn`
+- The 'selection' is found here https://github.com/Thomas-Ham/sbncode/blob/feature/TomHamNue/sbnanalysis/ana/SBNOsc/NueSelection.cxx
+- and relevent fcl files are here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/sbnanalysis/ana/SBNOsc/config
+- Will likely need to update some CMakeFiles (and other files too probably) since a NueSelection wasn't setup by default.
+- Can run the selection with the command `sbn -m SBNOsc_NueSelection -c /SBNOsc/config/the_fcl_you_want.fcl /path/to/root/file`
+
+- To run sbnanalysis on the grid we need to set it up in `sbnutil/initsource.sh`.
+- Add https://github.com/Thomas-Ham/sbncode/blob/feature/TomHamNue/sbnanalysis/core/sbn-grid.cxx so we have the commnad `sbn-grid` cf. `sbn` to use on the grid (not 100% sure why we can't just use the normal `sbn` command, but whatever) and the command is given in initsource.sh
+- Project.py is designed to only run Larsoft (i.e. the lar -c command), so to make it run the sbn -m command we have to add the following executable in the xml files 
+`<exe>run_sbn_grid_SBNOsc_NueSelection</exe>`
 
 ### Running on the grid
 - We will be using `project.py` to submit jobs to the grid. 
