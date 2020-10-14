@@ -96,6 +96,10 @@ source bin/setup_sbnanalysis.sh
 - Project.py is designed to only run Larsoft (i.e. the lar -c command), so to make it run the sbn -m command we have to add the following executable in the xml files 
 `<exe>run_sbn_grid_SBNOsc_NueSelection</exe>`
 
+- Running the selection is quick.. so before we anger the GRID overlords lets run more than 100 events/job - 100 jobs for the ~10k events we have seems to be ok.
+- Annoyingly, some jobs seem fail but manage to produce a correctly named root output file (contents are however kaput) so looping over the directories looking for files isn't good enough in this case.. If we look on Kibana it tells us which jobs failed and since we now only have sets of a ~100 directories, it's not too bad to look for them by hand like this.
+- Also since we've reduced the number of jobs, searching for the input files like we did previously won't work.. If we untar the log.tar file for the failed jobs we should get a `transferred_uris.file` which lists the input files for that job. 
+
 ### Running on the grid
 - We will be using `project.py` to submit jobs to the grid. 
 - We also need the contents of sbnutil which are here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/sbnutil
