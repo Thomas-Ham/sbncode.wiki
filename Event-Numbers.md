@@ -11,7 +11,7 @@
 |         |    Gen    |G4 (Deleted)| Eventweight A | EventweightB | Selection |
 |:-------:|:---------:|:----------:|:-------------:|:------------:|:---------:|
 | SBND    | 1,000,000 | 1,000,000  |   999,200     |    999,200   | DONE      |
-| UBOONE  | 1,000,000 | 1,000,000  |   999,000     |    999,000   | RUNNING   |
+| UBOONE  | 1,000,000 | 1,000,000  |   999,000     |    999,000   | DONE      |
 | ICARUS  | 1,000,000 | 1,000,000  |   999,100     |    999,100   | DONE      |
 
 EventweightB files which are kaput:
