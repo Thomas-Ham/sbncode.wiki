@@ -15,9 +15,21 @@ Use the same Larsoft version and files where appropriate.
 
 #### Gen Stage
 - Run the appropriate fcl files. 
-- Files can be found here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/fcl/gen/genie
+- Int, Osc and cosmic files can be found here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/fcl/gen/genie
+- Dirt files can be found here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/fcl/dirt
 - For the `intrinsic_nue` and `nu_osc` files, they were adapted from the `nu_osc` files Gray used for the numu production. i.e. Copy Gray's files and add appropriate lines to set the GenFlavour etc.
 - Dirt/cosmic files are more involved - ADD INFO LATER
+- Dirt files contain a filter so only events with a shower in above 10 Mev in active volume are stored. (Expect most events not to meet this criteria - keep only ~1% of events) Need showerfilter_module from /sbnd/app/users/tham/sbncode_nue_prod/srcs/sbncode/sbncode/NueSelection
+- For cosmic overlays just generate BNB events with dirt. Dom's explanation why we run with dirt
+> I ran with dirt because you don’t need to have the particle in the detector.
+
+> it’s still technically wrong but less wrong to overlay with dirt
+
+> you scale up still so you don’t “miss” the events where there is not one on the outside
+
+> but you don’t simulate ones. If you were doing a reco selection this would then be a issue
+
+
 - Once files are ready, check they run locally with the sbncode branch you wish to use
   i.e run `lar -c the_fcl_you_want_to_run.fcl`
 
