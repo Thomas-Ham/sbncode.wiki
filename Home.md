@@ -19,7 +19,8 @@ Use the same Larsoft version and files where appropriate.
 - Dirt files can be found here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/fcl/dirt
 - For the `intrinsic_nue` and `nu_osc` files, they were adapted from the `nu_osc` files Gray used for the numu production. i.e. Copy Gray's files and add appropriate lines to set the GenFlavour etc.
 - Dirt/cosmic files are more involved - ADD INFO LATER
-- Dirt files contain a filter so only events with a shower in above 10 Mev in active volume are stored. (Expect most events not to meet this criteria - keep only ~1% of events) Need showerfilter_module from /sbnd/app/users/tham/sbncode_nue_prod/srcs/sbncode/sbncode/NueSelection
+- Dirt files contain a filter so only events with a shower in above 10 Mev in active volume are stored. (Expect most events not to meet this criteria - keep only ~1% of events) Need showerfilter_module from https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/sbncode/NueSelection
+- Since only ~1% of events are kept, run 10,000 events per job so we still end up with ~100 events per file.
 - For cosmic overlays just generate BNB events with dirt. Dom's explanation why we run with dirt
 > I ran with dirt because you don’t need to have the particle in the detector.
 
