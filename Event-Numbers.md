@@ -8,7 +8,7 @@
 
 ### nu osc
 
-|         |    Gen    |G4 (Deleted)| Eventweight A | EventweightB | Selection |
+|         |    Gen    |G4 (Deleted)| Eventweight A (Deleted)| EventweightB | Selection |
 |:-------:|:---------:|:----------:|:-------------:|:------------:|:---------:|
 | SBND    | 1,000,000 | 1,000,000  |   999,200     |    999,200   | DONE      |
 | UBOONE  | 1,000,000 | 1,000,000  |   999,000     |    999,000   | DONE      |
@@ -18,9 +18,18 @@
 
 |         |    Gen_g4 | Eventweight A | EventweightB | Selection |
 |:-------:|:---------:|:-------------:|:------------:|:---------:|
-| SBND    | 1000      |   993         |              |           |
-| UBOONE  | 1000      |   999         |              |           |
-| ICARUS  | 1000      |   993         |              |           |
+| SBND    | 1000      |   993         |  Makeup            |           |
+| UBOONE  | 1000      |   999         |  999         |           |
+| ICARUS  | 1000      |   993         |  993         |           |
+
+### cosmic
+
+|         |    Gen_g4 | Eventweight A | EventweightB | Selection |
+|:-------:|:---------:|:-------------:|:------------:|:---------:|
+| SBND    | 100,000   |               |              |           |
+| UBOONE  | 100,000   |               |              |           |
+| ICARUS  | 100,000   |               |              |           |
+
 
 EventweightB files which are kaput:
 
