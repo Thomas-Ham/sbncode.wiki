@@ -30,6 +30,8 @@ Use the same Larsoft version and files where appropriate.
 
 > but you don’t simulate ones. If you were doing a reco selection this would then be a issue
 
+- Cosmic files are huge (~5GB for a file with a 100 events) so can't store on /pnfs/persistent.. So we must store on scratch 
+- Need to run stages ASAP so they don't end up being deleted before we've finished with them. The analysis files are again small so can go on /pnfs/persistent 
 
 - Once files are ready, check they run locally with the sbncode branch you wish to use
   i.e run `lar -c the_fcl_you_want_to_run.fcl`
