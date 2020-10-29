@@ -18,16 +18,16 @@
 
 |         |    Gen_g4 | Eventweight A | EventweightB | Selection |
 |:-------:|:---------:|:-------------:|:------------:|:---------:|
-| SBND    | 1000      |   993         |  993         |           |
-| UBOONE  | 1000      |   999         |  999         |           |
-| ICARUS  | 1000      |   993         |  993         |           |
+| SBND    | 1000      |   993         |  993         |   DONE    |
+| UBOONE  | 1000      |   999         |  999         |   DONE    |
+| ICARUS  | 1000      |   993         |  993         |   DONE    |
 
 ### cosmic
 
 |         |    Gen_g4 | Eventweight A | EventweightB | Selection |
 |:-------:|:---------:|:-------------:|:------------:|:---------:|
 | SBND    | 100,000   |    99,300     |     99,300   |    DONE   |
-| UBOONE  | 100,000   |    99,900     |              |           |
+| UBOONE  | 100,000   |    99,900     |     99,900   |    DONE   |
 | ICARUS  | 100,000   |               |              |           |
 
 
