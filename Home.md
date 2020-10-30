@@ -18,8 +18,7 @@ Use the same Larsoft version and files where appropriate.
 - Int, Osc and cosmic files can be found here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/fcl/gen/genie
 - Dirt files can be found here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/fcl/dirt
 - For the `intrinsic_nue` and `nu_osc` files, they were adapted from the `nu_osc` files Gray used for the numu production. i.e. Copy Gray's files and add appropriate lines to set the GenFlavour etc.
-- Dirt/cosmic files are more involved - ADD INFO LATER
-- Dirt files contain a filter so only events with a shower in above 10 Mev in active volume are stored. (Expect most events not to meet this criteria - keep only ~1% of events) Need showerfilter_module from https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/sbncode/NueSelection
+- Dirt files contain a filter so only events with a shower above 10 MeV in active volume are stored. (Expect most events not to meet this criteria - keep only ~1% of events) Need showerfilter_module from https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/sbncode/NueSelection
 - Since only ~1% of events are kept, run 10,000 events per job so we still end up with ~100 events per file.
 - For cosmic overlays just generate BNB events with dirt. Dom's explanation why we run with dirt
 > I ran with dirt because you don’t need to have the particle in the detector.
@@ -30,9 +29,6 @@ Use the same Larsoft version and files where appropriate.
 
 > but you don’t simulate ones. If you were doing a reco selection this would then be a issue
 
-- Cosmic files are huge (~5GB for a file with a 100 events) so can't store on /pnfs/persistent.. So we must store on scratch 
-- Don't dilly dally when making them otherwise they'll end up being deleted before we've finished with them. The analysis files are again small so can go on /pnfs/persistent 
-
 - Once files are ready, check they run locally with the sbncode branch you wish to use
   i.e run `lar -c the_fcl_you_want_to_run.fcl`
 
@@ -42,6 +38,8 @@ Once files are confirmed to be working, we can now think about running many even
 - Can maybe run gen and g4 stage at the same time to improve efficiency - Think you might only end up with the g4 file however. 
 - Specify two input fcls (the gen and g4 you want to run). Project.py will then automatically use the output of the first fcl as the input for the 2nd fcl and so on.
 
+- Cosmic files are huge (~5GB for a file with a 100 events) so can't store on /pnfs/persistent.. Must store on scratch :(
+- Don't dilly dally when making them otherwise they'll end up being deleted before we've finished with them. The analysis files are again small so can go on /pnfs/persistent 
 
 #### G4
 - G4 files can be found here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/fcl/g4 (again these were taken from Gray)
@@ -111,9 +109,11 @@ source bin/setup_sbnanalysis.sh
 - Project.py is designed to only run Larsoft (i.e. the lar -c command), so to make it run the sbn -m command we have to add the following executable in the xml files 
 `<exe>run_sbn_grid_SBNOsc_NueSelection</exe>`
 
-- Running the selection is quick.. so before we anger the GRID overlords lets run more than 100 events/job - 100 jobs for the ~10k events we have seems to be ok.
-- Annoyingly, some jobs seem fail but manage to produce a correctly named root output file (contents are however kaput) so looping over the directories looking for files isn't good enough in this case.. If we look on Kibana it tells us which jobs failed and since we now only have sets of a ~100 directories, it's not too bad to look for them by hand like this.
+- Running the selection is quick.. so before we anger the GRID overlords lets run more than 100 events/job - ~10k events per job seems to be ok.
+- Annoyingly, some jobs seem to fail but manage to produce a correctly named root output file (contents are however kaput) so looping over the directories looking for files isn't good enough in this case.. If we look on Kibana it tells us which jobs failed and since we now only have sets of a ~100 directories, it's not too bad to look for them by hand like this.
 - Also since we've reduced the number of jobs, searching for the input files like we did previously won't work.. If we untar the log.tar file for the failed jobs we should get a `transferred_uris.file` which lists the input files for that job. 
+
+- The cuts on the cosmic events are very strict for the number of events we have. After the tedium of dealing with the enormous files that can't be saved on persistent dCache we are rewarded with ~1 event (if we're lucky).
 
 ### Running on the grid
 - We will be using `project.py` to submit jobs to the grid. 
