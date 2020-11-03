@@ -37,3 +37,5 @@ EventweightB files which are kaput:
 NuOsc_SBND: 8214
 
 NuInt_SBND: 8589
+
+Nu_Cosmic_Dirt: 333
