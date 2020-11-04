@@ -19,7 +19,7 @@ Use the same Larsoft version and files where appropriate.
 - Dirt files can be found here https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/fcl/dirt
 - For the `intrinsic_nue` and `nu_osc` files, they were adapted from the `nu_osc` files Gray used for the numu production. i.e. Copy Gray's files and add appropriate lines to set the GenFlavour etc.
 - Dirt files contain a filter so only events with a shower above 10 MeV in active volume are stored. (Expect most events not to meet this criteria - keep only ~1% of events) Need showerfilter_module from https://github.com/Thomas-Ham/sbncode/tree/feature/TomHamNue/sbncode/NueSelection
-- Since only ~1% of events are kept, run 10,000 events per job so we still end up with ~100 events per file.
+
 - For cosmic overlays just generate BNB events with dirt. Dom's explanation why we run with dirt
 > I ran with dirt because you don’t need to have the particle in the detector.
 
@@ -37,6 +37,8 @@ Once files are confirmed to be working, we can now think about running many even
 - As a rule of thumb, only run a 100 events per job, any more and for the later stages the files will become too large. Running gen jobs goes quickly so only doing a 100 events per job is very inefficient (Vito may get angry with you at this point, but needs must..). 
 - Can maybe run gen and g4 stage at the same time to improve efficiency - Think you might only end up with the g4 file however. 
 - Specify two input fcls (the gen and g4 you want to run). Project.py will then automatically use the output of the first fcl as the input for the 2nd fcl and so on.
+
+- Since only ~1% of dirt events are kept, run 10,000 events per job so we still end up with ~100 events per file.
 
 - Cosmic files are huge (~5GB for a file with a 100 events) so can't store on /pnfs/persistent.. Must store on scratch :(
 - Don't dilly dally when making them otherwise they'll end up being deleted before we've finished with them. The analysis files are again small so can go on /pnfs/persistent 
@@ -84,7 +86,7 @@ This bug is in the Larsim version corresponding to Larsoft version v08_57_00 and
 
 - Found that some files fail for 'physics reasons' (i.e. it's not the grid's fault for a change). Decided it's not worth trying to recover these files (might not even be possible?) or to generate more events to make up the failed ones. We just cut our losses and move on..
 
-- I chose to try to run all the files that failed one more time. Differentiating between files which failed because the grid borked or because the event is somehow dodgy is a bit of faff, so just run over all that failed again and maybe some files will work at the second time of asking, if not we just abandon them. (Obviously if a large fraction of events are failing, we may have a more serious issue..)
+- Differentiating between files which failed because the grid borked or because the event is somehow dodgy is a bit of faff - need to decide if it's worth finding the jobs to try again.
 
 #### Nue Selection
 - To run the selection we need to setup sbnanalysis (some instructions in sbncode/sbnanalysis). 
@@ -109,7 +111,7 @@ source bin/setup_sbnanalysis.sh
 - Project.py is designed to only run Larsoft (i.e. the lar -c command), so to make it run the sbn -m command we have to add the following executable in the xml files 
 `<exe>run_sbn_grid_SBNOsc_NueSelection</exe>`
 
-- Running the selection is quick.. so before we anger the GRID overlords lets run more than 100 events/job - ~10k events per job seems to be ok.
+- Running the selection is quick.. so before we anger the GRID overlords lets run more than 100 events/job - ~10k events per job seems to be ok. (On the contrary, the cosmic files for ICARUS took an age to run - not sure what the reason was).
 - Annoyingly, some jobs seem to fail but manage to produce a correctly named root output file (contents are however kaput) so looping over the directories looking for files isn't good enough in this case.. If we look on Kibana it tells us which jobs failed and since we now only have sets of a ~100 directories, it's not too bad to look for them by hand like this.
 - Also since we've reduced the number of jobs, searching for the input files like we did previously won't work.. If we untar the log.tar file for the failed jobs we should get a `transferred_uris.file` which lists the input files for that job. 
 
