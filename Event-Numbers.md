@@ -28,7 +28,7 @@
 |:-------:|:---------:|:-------------:|:------------:|:---------:|
 | SBND    | 100,000   |    99,300     |     99,300   |    DONE   |
 | UBOONE  | 100,000   |    99,900     |     99,900   |    DONE   |
-| ICARUS  | 100,000   |               |              |           |
+| ICARUS  | 100,000   |    99,900     |     99,900   |    DONE   |
 
 
 EventweightB files which are kaput:
@@ -38,4 +38,4 @@ NuOsc_SBND: 8214
 
 NuInt_SBND: 8589
 
-Nu_Cosmic_Dirt: 333
+Nu_Cosmic_Dirt_Icarus: 333
